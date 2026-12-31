@@ -1,0 +1,2 @@
+# Model to use with Ollama API (required)
+model: "SomeFancyModel"
