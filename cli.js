@@ -8,16 +8,23 @@ const yaml = require('js-yaml');
 
 const args = process.argv.slice(2);
 
-// Load config from .ytsum.yaml in home directory or fallback to config.yaml in tool directory
+// Check for -v/--version flag first
+const version = require('./package.json').version;
+if (args.includes('-v') || args.includes('--version')) {
+  console.log(version);
+  process.exit(0);
+}
+
+// Load config from .ytsummary.yaml in home directory or fallback to config.yaml in tool directory
 function loadConfig() {
-  // First, try .ytsum.yaml in home directory
-  const homeConfigPath = path.join(process.env.HOME || process.env.HOMEPATH || process.env.USERPROFILE, '.ytsum.yaml');
+  // First, try .ytsummary.yaml in home directory
+  const homeConfigPath = path.join(process.env.HOME || process.env.HOMEPATH || process.env.USERPROFILE, '.ytsummary.yaml');
   let yamlContent;
 
   try {
     yamlContent = fs.readFileSync(homeConfigPath, 'utf8');
   } catch (err) {
-    // If .ytsum.yaml doesn't exist, try config.yaml in tool directory
+    // If .ytsummary.yaml doesn't exist, try config.yaml in tool directory
     const toolConfigPath = path.join(__dirname, 'config.yaml');
     try {
       yamlContent = fs.readFileSync(toolConfigPath, 'utf8');
@@ -41,8 +48,8 @@ async function main() {
   // Validate that model is specified in config
   if (!config || !config.model) {
     console.error('Error: No model specified in configuration');
-    console.error('Please create a .ytsum.yaml file in your home directory or config.yaml in the tool directory.');
-    console.error('Example config file (.ytsum.yaml in ~):');
+    console.error('Please create a .ytsummary.yaml file in your home directory or config.yaml in the tool directory.');
+    console.error('Example config file (.ytsummary.yaml in ~):');
     console.error('  model: "Qwen3-Coder:latest"');
     process.exit(1);
   }

@@ -1,11 +1,11 @@
 {
-  "name": "ytsum",
-  "version": "0.0.1",
+  "name": "ytsummary",
+  "version": "0.0.4",
   "dependencies": {
     "js-yaml": "^5.6.2",
     "youtube-transcript": "^1.3.1"
   },
   "bin": {
-    "ytsum": "cli.js"
+    "ytsummary": "cli.js"
   }
 }

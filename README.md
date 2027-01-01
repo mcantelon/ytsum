@@ -1,8 +1,6 @@
 # Youtube Ollama Summarizer
 
-STILL IN DEV, NOT YET PUBLISHED.
-
-A CLI tool that fetches YouTube video transcripts and summarizes them using Ollama's local AI model.
+A CLI tool that fetches YouTube video transcripts and summarizes them using a local AI model via Ollama.
 
 ## Installation
 
@@ -11,13 +9,13 @@ A CLI tool that fetches YouTube video transcripts and summarizes them using Olla
 Install the package globally to make it available as a CLI tool via `npx`:
 
 ```bash
-npm install -g
+npm install ytsummary
 ```
 
 After installation, you can use it via `npx`:
 
 ```bash
-npx ytsum -p 3 https://www.youtube.com/watch?v=VIDEO_ID
+npx ytsummary -p 3 https://www.youtube.com/watch?v=VIDEO_ID
 ```
 
 ### Development Installation
@@ -27,7 +25,7 @@ If you're developing or want to use it locally:
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd ytsum
+cd ytsummary
 
 # Install dependencies
 npm install
@@ -58,23 +56,23 @@ ollama pull SomeFancyModel
 
 ```bash
 # Get full transcript (no summary)
-npx ytsum <video-id-or-url>
+npx ytsummary <video-id-or-url>
 
 # Summarize into specific number of paragraphs
-npx ytsum -p <num-paragraphs> <video-id-or-url>
+npx ytsummary -p <num-paragraphs> <video-id-or-url>
 ```
 
 ### Examples
 
 ```bash
 # Summarize into 3 paragraphs
-npx ytsum -p 3 https://www.youtube.com/watch?v=dQw4w9WgXcQ
+npx ytsummary -p 3 https://www.youtube.com/watch?v=dQw4w9WgXcQ
 
 # Using video ID directly
-npx ytsum -p 2 dQw4w9WgXcQ
+npx ytsummary -p 2 dQw4w9WgXcQ
 
 # Get full transcript without summarization
-npx ytsum https://www.youtube.com/watch?v=abc123
+npx ytsummary https://www.youtube.com/watch?v=abc123
 ```
 
 ### Options
@@ -82,12 +80,13 @@ npx ytsum https://www.youtube.com/watch?v=abc123
 | Option | Description |
 |--------|-------------|
 | `-p <num>` or `--paragraphs <num>` | Number of paragraphs to summarize the transcript into |
+| `-v` or `--version` | Output the current version number |
 
 ### Configuration
 
 The tool looks for configuration in the following order:
 
-1. **`.ytsum.yaml`** in your home directory (global config)
+1. **`.ytsummary.yaml`** in your home directory (global config)
 2. **`config.yaml`** in the tool's directory (local config)
 
 Create a configuration file with the Ollama model (required):
@@ -102,9 +101,9 @@ model: "SomeFancyModel"
 
 **Important:** The `model` field is required. If not specified in either config file, the tool will exit with an error message.
 
-#### Example: Global configuration via `.ytsum.yaml`
+#### Example: Global configuration via `.ytsummary.yaml`
 
-Place a `.ytsum.yaml` file in your home directory (`~/.ytsum.yaml`) to set a default model:
+Place a `.ytsummary.yaml` file in your home directory (`~/.ytsummary.yaml`) to set a default model:
 
 ```yaml
 model: "SomeFancyModel"
@@ -114,8 +113,9 @@ This allows you to configure the tool once for your user account, and it will be
 
 ## Available Commands
 
-- `npx ytsum <video-id-or-url>` - Fetch full transcript
-- `npx ytsum -p <num> <video-id-or-url>` - Fetch and summarize transcript into `<num>` paragraphs
+- `npx ytsummary <video-id-or-url>` - Fetch full transcript
+- `npx ytsummary -p <num> <video-id-or-url>` - Fetch and summarize transcript into `<num>` paragraphs
+- `npx ytsummary -v` or `npx ytsummary --version` - Output the current version number
 
 ## Error Handling
 
@@ -125,7 +125,7 @@ The tool handles common errors gracefully:
 - Transcript not available (language restrictions)
 - Ollama API connection issues
 - Transcript too long (automatically trimmed to fit token limits)
-- Missing model configuration (exits with helpful error message if neither `.ytsum.yaml` nor `config.yaml` specify a model)
+- Missing model configuration (exits with helpful error message if neither `.ytsummary.yaml` nor `config.yaml` specify a model)
 
 ## How It Works
 
